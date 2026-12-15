@@ -1,3 +1,9 @@
-SELECT X,Y,Z, 
-IF (X+Y>Z AND Y+Z>X AND X+Z>Y,'Yes','No') AS triangle
-FROM triangle;
+SELECT 
+    x, 
+    y, 
+    z,
+    CASE 
+        WHEN x + y > z AND x + z > y AND y + z > x THEN 'Yes'
+        ELSE 'No'
+    END AS triangle
+FROM Triangle;
