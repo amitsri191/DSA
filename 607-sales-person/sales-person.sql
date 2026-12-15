@@ -1,9 +1,6 @@
 SELECT s.name
- FROM SalesPerson s
-  WHERE NOT EXISTS (
-     SELECT 1
-      FROM Orders o 
-      JOIN Company c 
-        ON o.com_id = c.com_id
-    WHERE c.name = 'RED'
-        AND o.sales_id = s.sales_id );
+FROM SalesPerson s
+LEFT JOIN Orders o ON s.sales_id = o.sales_id
+LEFT JOIN Company c ON o.com_id = c.com_id AND c.name = 'RED'
+GROUP BY s.sales_id, s.name
+HAVING COUNT(c.com_id) = 0;
